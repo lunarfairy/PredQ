@@ -469,12 +469,12 @@ def e5_section(res, out, M):
     for ds in ("sharegpt", "alpaca"):
         g = emp[(emp["dataset"] == ds) & (emp["predictor"] == "text") & np.isclose(emp["load"], 0.9)]
         best_ = g.loc[g["mean_T"].idxmin()]
-        M[f"Emp{ds.capitalize()}Fifo"] = f"{g['fifo_T'].iloc[0]:.0f}"
-        M[f"Emp{ds.capitalize()}Srpt"] = f"{g['srpt_T'].iloc[0]:.0f}"
-        M[f"Emp{ds.capitalize()}Best"] = f"{best_['mean_T']:.0f}"
+        M[f"Emp{ds.capitalize()}Fifo"] = thousands(round(g["fifo_T"].iloc[0]))
+        M[f"Emp{ds.capitalize()}Srpt"] = thousands(round(g["srpt_T"].iloc[0]))
+        M[f"Emp{ds.capitalize()}Best"] = thousands(round(best_["mean_T"]))
         M[f"Emp{ds.capitalize()}BestName"] = tfmt(best_["policy"])
         gl = emp[(emp["dataset"] == ds) & (emp["predictor"] == "length") & np.isclose(emp["load"], 0.9)]
-        M[f"Emp{ds.capitalize()}LenBest"] = f"{gl['mean_T'].min():.0f}"
+        M[f"Emp{ds.capitalize()}LenBest"] = thousands(round(gl["mean_T"].min()))
     pq_ = res / "e5_quadrature.csv"
     if pq_.exists():
         qd = pd.read_csv(pq_)

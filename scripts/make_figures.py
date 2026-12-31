@@ -49,7 +49,7 @@ def fig_accuracy_runtime(res, path):
     ax.set_xticks([1.5e5, 2e5, 3e5, 5e5, 1e6])
     ax.set_xticklabels(["150k", "200k", "300k", "500k", "1M"])
     ax.minorticks_off()
-    ax.set_xlabel("Atoms in the discretised population")
+    ax.set_xlabel("Atoms in the discretized population")
     ax.set_ylabel("Relative error of mean response time")
     ax.legend(loc="upper right", ncols=1, handlelength=1.5)
     ax.grid(True, which="major", lw=0.3, alpha=0.4)

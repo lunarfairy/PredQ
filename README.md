@@ -22,7 +22,7 @@ print(res.mean)
 
 ## Tests and Replication
 
-Run the unit test suite:
+Run the unit test suite (43 tests):
 
 ```bash
 pytest -q
@@ -43,7 +43,7 @@ No raw or derived datasets are distributed in this code package. To run the LLM 
 1. **ShareGPT:** `ShareGPT_V3_unfiltered_cleaned_split.json` from `https://huggingface.co/datasets/anon8231489123/ShareGPT_Vicuna_unfiltered` (see Hugging Face dataset card terms).
 2. **Stanford Alpaca:** `alpaca_data.json` from `https://github.com/tatsu-lab/stanford_alpaca` (CC BY-NC 4.0, non-commercial use; Taori et al., 2023).
 3. **GPT-2 Tokenizer:** `tokenizer.json` from `https://huggingface.co/openai-community/gpt2` (MIT License; Radford et al., 2019).
-4. **Azure LLM Inference Trace 2023:** `AzureLLMInferenceTrace_conv.csv` from `https://github.com/Azure/AzurePublicDataset` (CC BY 4.0; Patel et al., 2024).
+4. **Azure LLM Inference Trace 2023:** `AzureLLMInferenceTrace_conv.csv` from `https://github.com/Azure/AzurePublicDataset/blob/master/AzureLLMInferenceDataset2023.md` (CC BY 4.0; Patel et al., 2024).
 
 Place files (1)–(3) in a directory `RAW`, place file (4) at `data/AzureLLMInferenceTrace_conv.csv`, and rebuild the derived token-count pair CSVs with:
 
